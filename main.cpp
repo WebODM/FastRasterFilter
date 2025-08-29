@@ -77,7 +77,11 @@ int main(int argc, char **argv) {
         std::cout << "Input: " << inputFilename << std::endl;
         std::cout << "Size: " << width << "x" << height << std::endl;
 
-        GDALDataset *dst = dataset->GetDriver()->Create(outputFilename.c_str(), width, height, 1, GDT_Float32, papszOptions);
+        GDALDriver *geotiffDriver = GetGDALDriverManager()->GetDriverByName("GTiff");
+        if (geotiffDriver == nullptr) {
+            throw std::runtime_error("Cannot get GeoTIFF driver");
+        }
+        GDALDataset *dst = geotiffDriver->Create(outputFilename.c_str(), width, height, 1, GDT_Float32, papszOptions);
         if (dataset->GetSpatialRef() != nullptr){
             dst->SetSpatialRef(dataset->GetSpatialRef());
         }
