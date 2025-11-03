@@ -181,7 +181,7 @@ int main(int argc, char **argv) {
                 }else empty = false;
 
                 if (!empty){
-                    median_filter_2d<float>(sizeX, sizeY, radius, radius, 0, rasterPtr, rasterPtr);
+                    median_filter_2d<float>(sizeX, sizeY, radius, radius, std::max(sizeX, sizeY), rasterPtr, rasterPtr);
                 }
 
                 if (hasNoData){
